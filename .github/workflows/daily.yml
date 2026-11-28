@@ -1,0 +1,16 @@
+name: Daily Post
+
+on:
+  schedule:
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger daily essay
+        run: |
+          curl -fsS --max-time 180 \
+            -H "Authorization: Bearer ${{ secrets.BLOG_ADMIN_PASSWORD }}" \
+            "https://132778.xyz/api/cron/daily"
